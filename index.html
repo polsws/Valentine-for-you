@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Will You Be My Valentine?</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 100px;
+      background: #fff0f6;
+      overflow: hidden;
+    }
+    h1 {
+      font-size: 2rem;
+      color: #d6004f;
+    }
+    button {
+      position: absolute;
+      padding: 10px 20px;
+      font-size: 1rem;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+    }
+    #yes {
+      background: #ff4d6d;
+      color: white;
+      left: 45%;
+      top: 60%;
+    }
+    #no {
+      background: #eee;
+      color: #333;
+      left: 55%;
+      top: 60%;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Will you be my Valentine?</h1>
+
+  <button id="yes">Yes</button>
+  <button id="no">No</button>
+
+  <script>
+    const noBtn = document.getElementById("no");
+
+    noBtn.addEventListener("mouseover", () => {
+      const maxX = window.innerWidth - noBtn.offsetWidth;
+      const maxY = window.innerHeight - noBtn.offsetHeight;
+
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+    });
+
+    document.getElementById("yes").addEventListener("click", () => {
+      document.body.innerHTML = "<h1>YAY 💖</h1>";
+    });
+  </script>
+
+</body>
+</html>
